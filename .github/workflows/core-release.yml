@@ -108,6 +108,9 @@ jobs:
       - name: Publicar los 21 paquetes (lockstep, ADR-007)
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          # core/.npmrc resuelve //registry.npmjs.org/:_authToken=${NPM_TOKEN};
+          # sin esta variable el authToken queda vacío y npm responde 404 al PUT.
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
           NPM_CONFIG_PROVENANCE: "true"
         run: node scripts/publish-lockstep.mjs
       - name: Notas de release desde el CHANGELOG
