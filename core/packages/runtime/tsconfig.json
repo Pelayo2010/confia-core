@@ -1,0 +1,37 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "outDir": "dist",
+    "rootDir": "src",
+    "baseUrl": ".",
+    "paths": {
+      "@pelayo2010/types": [
+        "../types/dist/index.d.ts"
+      ],
+      "@pelayo2010/kernel": [
+        "../kernel/dist/index.d.ts"
+      ],
+      "@pelayo2010/config": [
+        "../config/dist/index.d.ts"
+      ]
+    }
+  },
+  "include": [
+    "src"
+  ],
+  "references": [
+    {
+      "path": "../types"
+    },
+    {
+      "path": "../kernel"
+    },
+    {
+      "path": "../config"
+    }
+  ],
+  "exclude": [
+    "src/**/*.test.ts",
+    "src/**/*.spec.ts"
+  ]
+}

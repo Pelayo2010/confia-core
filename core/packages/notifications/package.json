@@ -1,0 +1,57 @@
+{
+  "name": "@pelayo2010/notifications",
+  "version": "1.0.0",
+  "description": "ConfÍA Core — notifications (dominio Notifications: clasificación, enrutado y optimización puros)",
+  "type": "module",
+  "license": "Apache-2.0",
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "!dist/**/*.map",
+    "!dist/**/*.tsbuildinfo",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run --root ../.. packages/notifications",
+    "lint": "eslint src"
+  },
+  "sideEffects": false,
+  "module": "./dist/index.js",
+  "dependencies": {
+    "@pelayo2010/types": "1.0.0"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Pelayo2010/confia-core.git",
+    "directory": "core/packages/notifications"
+  },
+  "bugs": {
+    "url": "https://github.com/Pelayo2010/confia-core/issues"
+  },
+  "homepage": "https://github.com/Pelayo2010/confia-core/tree/main/core/packages/notifications#readme",
+  "keywords": [
+    "confia",
+    "confia-core",
+    "notifications",
+    "routing"
+  ]
+}

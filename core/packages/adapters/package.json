@@ -1,0 +1,66 @@
+{
+  "name": "@pelayo2010/adapters",
+  "version": "1.0.0",
+  "description": "ConfÍA Core — adapters (frontera tecnológica: validación runtime y adaptadores de puertos)",
+  "type": "module",
+  "license": "Apache-2.0",
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "!dist/**/*.map",
+    "!dist/**/*.tsbuildinfo",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run --root ../.. packages/adapters",
+    "lint": "eslint src"
+  },
+  "sideEffects": false,
+  "module": "./dist/index.js",
+  "dependencies": {
+    "@pelayo2010/types": "1.0.0",
+    "@pelayo2010/ports": "1.0.0",
+    "@pelayo2010/config": "1.0.0",
+    "@pelayo2010/event-bus": "1.0.0",
+    "@pelayo2010/metrics": "1.0.0",
+    "@pelayo2010/observability": "1.0.0",
+    "@pelayo2010/storage": "1.0.0",
+    "@pelayo2010/realtime": "1.0.0",
+    "@pelayo2010/vision": "1.0.0",
+    "@pelayo2010/notifications": "1.0.0"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Pelayo2010/confia-core.git",
+    "directory": "core/packages/adapters"
+  },
+  "bugs": {
+    "url": "https://github.com/Pelayo2010/confia-core/issues"
+  },
+  "homepage": "https://github.com/Pelayo2010/confia-core/tree/main/core/packages/adapters#readme",
+  "keywords": [
+    "confia",
+    "confia-core",
+    "adapters",
+    "validation"
+  ]
+}

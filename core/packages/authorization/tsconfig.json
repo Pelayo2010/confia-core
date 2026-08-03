@@ -1,0 +1,43 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "outDir": "dist",
+    "rootDir": "src",
+    "baseUrl": ".",
+    "paths": {
+      "@pelayo2010/types": [
+        "../types/dist/index.d.ts"
+      ],
+      "@pelayo2010/ports": [
+        "../ports/dist/index.d.ts"
+      ],
+      "@pelayo2010/identity": [
+        "../identity/dist/index.d.ts"
+      ],
+      "@pelayo2010/authentication": [
+        "../authentication/dist/index.d.ts"
+      ]
+    }
+  },
+  "include": [
+    "src"
+  ],
+  "references": [
+    {
+      "path": "../types"
+    },
+    {
+      "path": "../ports"
+    },
+    {
+      "path": "../identity"
+    },
+    {
+      "path": "../authentication"
+    }
+  ],
+  "exclude": [
+    "src/**/*.test.ts",
+    "src/**/*.spec.ts"
+  ]
+}

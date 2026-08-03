@@ -1,0 +1,12 @@
+{
+  "packages/hub-trust/src/serialization.ts": {
+    "canonicalize": "67cf64a8209fedcb",
+    "stableStringify": "03dfcd7efdfac440",
+    "fingerprint": "6cce53250101e8d0"
+  },
+  "packages/recommendation-engine/src/serializer.ts": {
+    "canonicalize": "8c120be52dbf5dc7",
+    "stableStringify": "03dfcd7efdfac440",
+    "fingerprint": "fd3e847b62a55e87"
+  }
+}

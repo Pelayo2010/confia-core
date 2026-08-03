@@ -1,0 +1,26 @@
+{
+  "files": [],
+  "references": [
+    { "path": "packages/kernel" },
+    { "path": "packages/types" },
+    { "path": "packages/runtime" },
+    { "path": "packages/config" },
+    { "path": "packages/event-bus" },
+    { "path": "packages/metrics" },
+    { "path": "packages/observability" },
+    { "path": "packages/identity" },
+    { "path": "packages/authentication" },
+    { "path": "packages/authorization" },
+    { "path": "packages/relationship-authorization" },
+    { "path": "packages/session" },
+    { "path": "packages/vision" },
+    { "path": "packages/notifications" },
+    { "path": "packages/storage" },
+    { "path": "packages/realtime" },
+    { "path": "packages/ports" },
+    { "path": "packages/hub-trust" },
+    { "path": "packages/guardrails" },
+    { "path": "packages/adapters" },
+    { "path": "packages/recommendation-engine" }
+  ]
+}

@@ -1,0 +1,15 @@
+# Gobernanza de ConfÍA Platform.
+# Todo cambio en el Core, en su cadena de publicación o en las reglas de
+# gobernanza requiere revisión del propietario del ecosistema.
+
+*                               @Pelayo2010
+
+# Superficie crítica: arquitectura congelada, API pública y supply chain.
+/core/docs/adr/                 @Pelayo2010
+/core/api/                      @Pelayo2010
+/core/scripts/                  @Pelayo2010
+/.github/workflows/             @Pelayo2010
+/.github/CODEOWNERS             @Pelayo2010
+/.github/rulesets/              @Pelayo2010
+/LICENSE                        @Pelayo2010
+/NOTICE                         @Pelayo2010

@@ -1,0 +1,7 @@
+{
+  "name": "confia-external-consumer-test",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Proyecto externo simulado: instala @pelayo2010/hub-trust y @pelayo2010/recommendation-engine desde un registro real."
+}

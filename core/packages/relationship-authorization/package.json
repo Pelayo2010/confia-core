@@ -1,0 +1,62 @@
+{
+  "name": "@pelayo2010/relationship-authorization",
+  "version": "1.0.0",
+  "description": "ConfÍA Core — relationship authorization (Authorization v2: concesiones por relación)",
+  "type": "module",
+  "license": "Apache-2.0",
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "!dist/**/*.map",
+    "!dist/**/*.tsbuildinfo",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run --root ../.. packages/relationship-authorization",
+    "lint": "eslint src"
+  },
+  "sideEffects": false,
+  "module": "./dist/index.js",
+  "dependencies": {
+    "@pelayo2010/types": "1.0.0",
+    "@pelayo2010/ports": "1.0.0",
+    "@pelayo2010/identity": "1.0.0",
+    "@pelayo2010/authentication": "1.0.0",
+    "@pelayo2010/authorization": "1.0.0"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Pelayo2010/confia-core.git",
+    "directory": "core/packages/relationship-authorization"
+  },
+  "bugs": {
+    "url": "https://github.com/Pelayo2010/confia-core/issues"
+  },
+  "homepage": "https://github.com/Pelayo2010/confia-core/tree/main/core/packages/relationship-authorization#readme",
+  "keywords": [
+    "confia",
+    "confia-core",
+    "authorization",
+    "relationships",
+    "permissions"
+  ]
+}

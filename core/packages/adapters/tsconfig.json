@@ -1,0 +1,79 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "outDir": "dist",
+    "rootDir": "src",
+    "baseUrl": ".",
+    "paths": {
+      "@pelayo2010/types": [
+        "../types/dist/index.d.ts"
+      ],
+      "@pelayo2010/ports": [
+        "../ports/dist/index.d.ts"
+      ],
+      "@pelayo2010/config": [
+        "../config/dist/index.d.ts"
+      ],
+      "@pelayo2010/event-bus": [
+        "../event-bus/dist/index.d.ts"
+      ],
+      "@pelayo2010/metrics": [
+        "../metrics/dist/index.d.ts"
+      ],
+      "@pelayo2010/observability": [
+        "../observability/dist/index.d.ts"
+      ],
+      "@pelayo2010/storage": [
+        "../storage/dist/index.d.ts"
+      ],
+      "@pelayo2010/realtime": [
+        "../realtime/dist/index.d.ts"
+      ],
+      "@pelayo2010/vision": [
+        "../vision/dist/index.d.ts"
+      ],
+      "@pelayo2010/notifications": [
+        "../notifications/dist/index.d.ts"
+      ]
+    }
+  },
+  "include": [
+    "src"
+  ],
+  "references": [
+    {
+      "path": "../types"
+    },
+    {
+      "path": "../ports"
+    },
+    {
+      "path": "../config"
+    },
+    {
+      "path": "../event-bus"
+    },
+    {
+      "path": "../metrics"
+    },
+    {
+      "path": "../observability"
+    },
+    {
+      "path": "../storage"
+    },
+    {
+      "path": "../realtime"
+    },
+    {
+      "path": "../vision"
+    },
+    {
+      "path": "../notifications"
+    }
+  ],
+  "exclude": [
+    "src/**/*.test.ts",
+    "src/**/*.spec.ts"
+  ]
+}

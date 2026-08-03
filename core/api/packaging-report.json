@@ -1,0 +1,120 @@
+{
+  "tarballs": {
+    "adapters": {
+      "bytes": 17326,
+      "unpacked": 56791,
+      "files": 37
+    },
+    "authentication": {
+      "bytes": 7688,
+      "unpacked": 20767,
+      "files": 15
+    },
+    "authorization": {
+      "bytes": 7898,
+      "unpacked": 21119,
+      "files": 15
+    },
+    "config": {
+      "bytes": 8371,
+      "unpacked": 22751,
+      "files": 19
+    },
+    "event-bus": {
+      "bytes": 10647,
+      "unpacked": 33129,
+      "files": 21
+    },
+    "guardrails": {
+      "bytes": 13481,
+      "unpacked": 41128,
+      "files": 17
+    },
+    "hub-trust": {
+      "bytes": 14650,
+      "unpacked": 47030,
+      "files": 23
+    },
+    "identity": {
+      "bytes": 7459,
+      "unpacked": 19950,
+      "files": 17
+    },
+    "kernel": {
+      "bytes": 10740,
+      "unpacked": 32878,
+      "files": 21
+    },
+    "metrics": {
+      "bytes": 17711,
+      "unpacked": 60205,
+      "files": 33
+    },
+    "notifications": {
+      "bytes": 14539,
+      "unpacked": 46234,
+      "files": 21
+    },
+    "observability": {
+      "bytes": 13961,
+      "unpacked": 46591,
+      "files": 31
+    },
+    "ports": {
+      "bytes": 8830,
+      "unpacked": 24936,
+      "files": 21
+    },
+    "realtime": {
+      "bytes": 7541,
+      "unpacked": 20136,
+      "files": 13
+    },
+    "recommendation-engine": {
+      "bytes": 22628,
+      "unpacked": 82078,
+      "files": 41
+    },
+    "relationship-authorization": {
+      "bytes": 9511,
+      "unpacked": 28518,
+      "files": 19
+    },
+    "runtime": {
+      "bytes": 26575,
+      "unpacked": 96707,
+      "files": 47
+    },
+    "session": {
+      "bytes": 8651,
+      "unpacked": 24030,
+      "files": 17
+    },
+    "storage": {
+      "bytes": 7932,
+      "unpacked": 21260,
+      "files": 15
+    },
+    "types": {
+      "bytes": 8478,
+      "unpacked": 21973,
+      "files": 17
+    },
+    "vision": {
+      "bytes": 15171,
+      "unpacked": 51201,
+      "files": 25
+    }
+  },
+  "bundles": {
+    "hub-trust/todo": 6934,
+    "hub-trust/1-simbolo": 2965,
+    "guardrails/todo": 4661,
+    "guardrails/1-simbolo": 1930,
+    "recommendation-engine/todo": 13549,
+    "recommendation-engine/1-simbolo": 11062
+  },
+  "totalBytes": 259788,
+  "totalUnpacked": 819412,
+  "consumer": "/tmp/confia-consumer-kJRpGV"
+}
