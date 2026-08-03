@@ -1,0 +1,49 @@
+name: Core Provenance Audit
+
+# Vigilancia continua de lo YA publicado: comprueba a diario que la versión
+# `latest` de los 21 paquetes sigue teniendo provenance verificable y que la
+# instalación desde npm sigue funcionando. Detecta regresiones de supply chain
+# sin esperar a la siguiente release.
+
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Versión a auditar (por defecto, la de los manifiestos)"
+        type: string
+        required: false
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: core
+
+jobs:
+  audit:
+    name: Auditar provenance publicada
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: core/package-lock.json
+      - run: npm ci
+      - name: Provenance y attestations
+        run: |
+          VERSION="${{ inputs.version }}"
+          if [ -z "$VERSION" ]; then VERSION=$(node -p "require('./packages/types/package.json').version"); fi
+          node scripts/verify-provenance.mjs --version "$VERSION" --json provenance-audit.json
+      - name: Instalación desde npm
+        run: node scripts/verify-npm-install.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: provenance-audit
+          path: core/provenance-audit.json
+          if-no-files-found: warn

@@ -1,0 +1,29 @@
+name: App CI
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["core/**", "docs/**"]
+  pull_request:
+    paths-ignore: ["core/**", "docs/**"]
+  workflow_dispatch:
+
+concurrency:
+  group: app-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    name: Calidad de la aplicación
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - name: Instalación limpia
+        run: bun install --frozen-lockfile
+      - name: Lint
+        run: bun run lint
+      - name: Tests (incluye Access & Release Platform)
+        run: bun run test

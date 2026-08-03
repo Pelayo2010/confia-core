@@ -1,0 +1,78 @@
+name: Core Version and Tag
+
+# Único generador de versiones y tags. Cierra el paso manual: al integrar
+# cambios con changesets en `main`, abre/actualiza el PR de release; cuando ese
+# PR se integra (ya sin changesets pendientes), crea y empuja el tag
+# `core-v<versión>`, que dispara `core-release.yml`.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "core/**"
+      - ".github/workflows/core-version.yml"
+
+concurrency:
+  group: core-version
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  version:
+    name: PR de release o tag
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: core/package-lock.json
+      - name: Instalación limpia
+        run: npm ci
+        working-directory: core
+
+      - name: ¿Hay changesets pendientes?
+        id: pending
+        working-directory: core
+        run: |
+          set -euo pipefail
+          COUNT=$(ls .changeset/*.md 2>/dev/null | grep -v README.md | wc -l | tr -d ' ')
+          echo "count=$COUNT" >> "$GITHUB_OUTPUT"
+          echo "version=$(node -p "require('./packages/types/package.json').version")" >> "$GITHUB_OUTPUT"
+
+      # Caso A: hay changesets -> Changesets abre/actualiza el PR de release.
+      - name: PR de release (versionado lockstep)
+        if: steps.pending.outputs.count != '0'
+        uses: changesets/action@v1
+        with:
+          cwd: core
+          version: npx changeset version
+          title: "Release: ConfÍA Platform ${{ steps.pending.outputs.version }} -> siguiente"
+          commit: "chore(release): versionado lockstep de los 21 paquetes"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      # Caso B: no hay changesets -> la versión de los manifiestos es definitiva.
+      # Si no existe su tag, se crea y se empuja: eso publica.
+      - name: Crear y empujar el tag de release
+        if: steps.pending.outputs.count == '0'
+        working-directory: core
+        run: |
+          set -euo pipefail
+          VERSION="${{ steps.pending.outputs.version }}"
+          TAG="core-v$VERSION"
+          node scripts/verify-traceability.mjs --commit "${{ github.sha }}"
+          if git rev-parse "$TAG" >/dev/null 2>&1; then
+            echo "El tag $TAG ya existe: nada que publicar."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git tag -a "$TAG" -m "ConfÍA Platform $VERSION (lockstep, ADR-007)"
+          git push origin "$TAG"
