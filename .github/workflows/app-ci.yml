@@ -3,9 +3,9 @@ name: App CI
 on:
   push:
     branches: [main]
-    paths-ignore: ["core/**", "docs/**"]
+    paths-ignore: ["core/**", "docs/**", ".github/workflows/core-*.yml"]
   pull_request:
-    paths-ignore: ["core/**", "docs/**"]
+    paths-ignore: ["core/**", "docs/**", ".github/workflows/core-*.yml"]
   workflow_dispatch:
 
 concurrency:
