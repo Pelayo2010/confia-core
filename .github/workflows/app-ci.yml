@@ -1,11 +1,13 @@
 name: App CI
 
 on:
+  # La aplicación vive en la raíz del repositorio (package.json + bun.lock).
+  # Solo se ejecuta cuando cambian archivos de la aplicación.
   push:
     branches: [main]
-    paths-ignore: ["core/**", "docs/**"]
+    paths: ["package.json", "bun.lock", "bunfig.toml", "src/**", "public/**", "supabase/**", "vite.config.ts", "tsconfig.json", "eslint.config.js"]
   pull_request:
-    paths-ignore: ["core/**", "docs/**"]
+    paths: ["package.json", "bun.lock", "bunfig.toml", "src/**", "public/**", "supabase/**", "vite.config.ts", "tsconfig.json", "eslint.config.js"]
   workflow_dispatch:
 
 concurrency:
@@ -21,6 +23,12 @@ jobs:
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: latest
+      - name: Comprobar que la aplicación existe en la raíz
+        run: |
+          if [ ! -f package.json ] || [ ! -f bun.lock ]; then
+            echo "::error::No hay package.json/bun.lock en la raíz: el código de la aplicación no está en este repositorio." >&2
+            exit 1
+          fi
       - name: Instalación limpia
         run: bun install --frozen-lockfile
       - name: Lint

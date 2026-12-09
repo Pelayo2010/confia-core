@@ -95,3 +95,6 @@ jobs:
           name: tarballs
           path: core/.tarballs/*.tgz
           if-no-files-found: error
+          # .tarballs es un directorio oculto: desde upload-artifact v4.4 se excluye
+          # salvo que se active explícitamente.
+          include-hidden-files: true
