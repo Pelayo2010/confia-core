@@ -1,17 +1,463 @@
 {
-  "version": 1,
-  "generatedAt": null,
+  "schemaVersion": 2,
+  "version": 2,
+  "generatedAt": "2026-12-09T00:27:41.885Z",
+  "methodology": {
+    "kind": "static-ast-evidence",
+    "levels": [
+      "none",
+      "textual-reference",
+      "imported",
+      "invoked",
+      "asserted"
+    ],
+    "description": "Evidencia estática (AST de TypeScript) de que los tests de cada paquete referencian, importan, invocan y afirman sobre cada símbolo runtime. No demuestra que el test se ejecute ni que pase, ni mide líneas ejecutadas. Ejecución: `npm test`. Cobertura dinámica: `npm run test:coverage` (V8).",
+    "executableTests": "Archivos que cumplen test.include de vitest.config.ts. El resto (helpers, otras extensiones) se inventaría pero no acredita evidencia.",
+    "disabledTests": "Evidencia dentro de it.skip/it.todo/describe.skip/xit se registra en disabledEvidence y no acredita nivel.",
+    "limitations": [
+      "Sin resolución de tipos: un identificador local que sombree una binding importada puede contarse como uso.",
+      "La vinculación assertion↔invocación sigue asignaciones dentro del mismo test (2 saltos); flujos más complejos (callbacks, closures, helpers) pueden quedar como 'invoked'.",
+      "La evidencia indirecta (un símbolo ejercido a través de otro) no se detecta: queda como 'none' o 'textual-reference' y requiere revisión manual.",
+      "Solo se analizan los tests del propio paquete (packages/<pkg>/tests)."
+    ]
+  },
+  "deprecatedFields": {
+    "packages.*.tested": "Alias histórico de referencedInTests (referencia estática, NO ejecución).",
+    "packages.*.untested": "Alias histórico de unreferenced.",
+    "packages.*.untestedJustified": "Conservado vacío; ya no existe lista de justificaciones.",
+    "totals.runtimeTested": "Alias histórico de totals.referencedInTests.",
+    "totals.runtimeUntested": "Alias histórico de totals.unreferenced.",
+    "totals.runtimeUntestedJustified": "Siempre 0; conservado por compatibilidad.",
+    "totals.runtimeCoveragePct": "Alias histórico de totals.testReferencePct. Porcentaje de referencia ESTÁTICA, no cobertura de ejecución."
+  },
   "totals": {
     "packages": 21,
     "symbols": 663,
-    "runtimeTested": 226,
-    "runtimeUntestedJustified": 0,
-    "runtimeUntested": 0,
+    "runtime": 226,
     "typeOnly": 437,
+    "referencedInTests": 226,
+    "unreferenced": 0,
+    "breakdown": {
+      "asserted": 217,
+      "invoked": 5,
+      "imported": 3,
+      "textual-reference": 1,
+      "none": 0
+    },
+    "disabledEvidence": 0,
+    "testFiles": 44,
+    "executableTestFiles": 44,
+    "testReferencePct": 100,
+    "assertedPct": 96.02,
+    "runtimeTested": 226,
+    "runtimeUntested": 0,
+    "runtimeUntestedJustified": 0,
     "runtimeCoveragePct": 100
   },
   "packages": {
     "adapters": {
+      "testFiles": [
+        {
+          "file": "packages/adapters/tests/adapters.test.ts",
+          "executable": true
+        },
+        {
+          "file": "packages/adapters/tests/coverage-boost.test.ts",
+          "executable": true
+        },
+        {
+          "file": "packages/adapters/tests/public-api.test.ts",
+          "executable": true
+        }
+      ],
+      "referencedInTests": [
+        "arrayValidator",
+        "booleanValidator",
+        "createConsoleLogSink",
+        "createConsoleMetricLineSink",
+        "createEnvConfigSource",
+        "createPrometheusScrapeHandler",
+        "createReadableConfig",
+        "createRealtimePortAdapter",
+        "createRecordConfigSource",
+        "createRecordingLogPort",
+        "createStoragePortAdapter",
+        "createTransportDeliveryPort",
+        "createVisionPortAdapter",
+        "createWhitelistConfigSource",
+        "enumValidator",
+        "instrumentEventHandler",
+        "numberValidator",
+        "objectValidator",
+        "optional",
+        "parseConfigKey",
+        "recordValidator",
+        "resolveConfigSnapshot",
+        "stringValidator",
+        "toVisionDetectionResult"
+      ],
+      "unreferenced": [],
+      "typeOnly": [
+        "AdapterError",
+        "AdapterErrorCode",
+        "ConsoleLike",
+        "ConsoleLogSinkOptions",
+        "HttpTextResponse",
+        "InstrumentedHandlerOptions",
+        "NotificationRecorder",
+        "NotificationTransport",
+        "PoseDetectorClient",
+        "RealtimeChannelClient",
+        "RealtimeClient",
+        "ResolveConfigOptions",
+        "StorageBucketClient",
+        "StorageClient",
+        "TransportDeliveryPortOptions",
+        "Validator"
+      ],
+      "evidenceBreakdown": {
+        "asserted": [
+          "arrayValidator",
+          "booleanValidator",
+          "createEnvConfigSource",
+          "createPrometheusScrapeHandler",
+          "createReadableConfig",
+          "createRealtimePortAdapter",
+          "createRecordConfigSource",
+          "createRecordingLogPort",
+          "createStoragePortAdapter",
+          "createTransportDeliveryPort",
+          "createVisionPortAdapter",
+          "createWhitelistConfigSource",
+          "enumValidator",
+          "instrumentEventHandler",
+          "numberValidator",
+          "objectValidator",
+          "optional",
+          "parseConfigKey",
+          "recordValidator",
+          "resolveConfigSnapshot",
+          "stringValidator",
+          "toVisionDetectionResult"
+        ],
+        "invoked": [
+          "createConsoleLogSink",
+          "createConsoleMetricLineSink"
+        ],
+        "imported": [],
+        "textual-reference": [],
+        "none": []
+      },
+      "disabledEvidence": [],
+      "symbols": {
+        "arrayValidator": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/adapters/tests/adapters.test.ts"
+          ]
+        },
+        "booleanValidator": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/adapters/tests/adapters.test.ts"
+          ]
+        },
+        "createConsoleLogSink": {
+          "kind": "function",
+          "level": "invoked",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": false,
+          "status": "needs-manual-review",
+          "files": [
+            "packages/adapters/tests/adapters.test.ts"
+          ]
+        },
+        "createConsoleMetricLineSink": {
+          "kind": "function",
+          "level": "invoked",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": false,
+          "status": "needs-manual-review",
+          "files": [
+            "packages/adapters/tests/adapters.test.ts"
+          ]
+        },
+        "createEnvConfigSource": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/adapters/tests/adapters.test.ts"
+          ]
+        },
+        "createPrometheusScrapeHandler": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/adapters/tests/adapters.test.ts"
+          ]
+        },
+        "createReadableConfig": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/adapters/tests/public-api.test.ts"
+          ]
+        },
+        "createRealtimePortAdapter": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/adapters/tests/adapters.test.ts",
+            "packages/adapters/tests/coverage-boost.test.ts"
+          ]
+        },
+        "createRecordConfigSource": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/adapters/tests/adapters.test.ts"
+          ]
+        },
+        "createRecordingLogPort": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/adapters/tests/adapters.test.ts",
+            "packages/adapters/tests/coverage-boost.test.ts"
+          ]
+        },
+        "createStoragePortAdapter": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/adapters/tests/adapters.test.ts",
+            "packages/adapters/tests/coverage-boost.test.ts"
+          ]
+        },
+        "createTransportDeliveryPort": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/adapters/tests/adapters.test.ts",
+            "packages/adapters/tests/coverage-boost.test.ts"
+          ]
+        },
+        "createVisionPortAdapter": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/adapters/tests/adapters.test.ts",
+            "packages/adapters/tests/coverage-boost.test.ts"
+          ]
+        },
+        "createWhitelistConfigSource": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/adapters/tests/adapters.test.ts"
+          ]
+        },
+        "enumValidator": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/adapters/tests/adapters.test.ts"
+          ]
+        },
+        "instrumentEventHandler": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/adapters/tests/adapters.test.ts",
+            "packages/adapters/tests/coverage-boost.test.ts"
+          ]
+        },
+        "numberValidator": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/adapters/tests/adapters.test.ts"
+          ]
+        },
+        "objectValidator": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/adapters/tests/adapters.test.ts"
+          ]
+        },
+        "optional": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/adapters/tests/adapters.test.ts"
+          ]
+        },
+        "parseConfigKey": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/adapters/tests/adapters.test.ts"
+          ]
+        },
+        "recordValidator": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/adapters/tests/public-api.test.ts"
+          ]
+        },
+        "resolveConfigSnapshot": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/adapters/tests/public-api.test.ts"
+          ]
+        },
+        "stringValidator": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/adapters/tests/adapters.test.ts"
+          ]
+        },
+        "toVisionDetectionResult": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/adapters/tests/public-api.test.ts"
+          ]
+        }
+      },
+      "totals": {
+        "runtime": 24,
+        "typeOnly": 16,
+        "referencedInTests": 24,
+        "unreferenced": 0,
+        "asserted": 22,
+        "invoked": 2,
+        "imported": 0,
+        "textual-reference": 0,
+        "none": 0,
+        "testFiles": 3,
+        "executableTestFiles": 3
+      },
       "tested": [
         "arrayValidator",
         "booleanValidator",
@@ -38,31 +484,18 @@
         "stringValidator",
         "toVisionDetectionResult"
       ],
-      "untestedJustified": [],
       "untested": [],
-      "typeOnly": [
-        "AdapterError",
-        "AdapterErrorCode",
-        "ConsoleLike",
-        "ConsoleLogSinkOptions",
-        "HttpTextResponse",
-        "InstrumentedHandlerOptions",
-        "NotificationRecorder",
-        "NotificationTransport",
-        "PoseDetectorClient",
-        "RealtimeChannelClient",
-        "RealtimeClient",
-        "ResolveConfigOptions",
-        "StorageBucketClient",
-        "StorageClient",
-        "TransportDeliveryPortOptions",
-        "Validator"
-      ]
+      "untestedJustified": []
     },
     "authentication": {
-      "tested": [],
-      "untestedJustified": [],
-      "untested": [],
+      "testFiles": [
+        {
+          "file": "packages/authentication/tests/authentication.test.ts",
+          "executable": true
+        }
+      ],
+      "referencedInTests": [],
+      "unreferenced": [],
       "typeOnly": [
         "AccessToken",
         "AuthIdentifier",
@@ -78,12 +511,42 @@
         "SignUpMetadata",
         "SignUpPort",
         "SignUpRequest"
-      ]
+      ],
+      "evidenceBreakdown": {
+        "asserted": [],
+        "invoked": [],
+        "imported": [],
+        "textual-reference": [],
+        "none": []
+      },
+      "disabledEvidence": [],
+      "symbols": {},
+      "totals": {
+        "runtime": 0,
+        "typeOnly": 14,
+        "referencedInTests": 0,
+        "unreferenced": 0,
+        "asserted": 0,
+        "invoked": 0,
+        "imported": 0,
+        "textual-reference": 0,
+        "none": 0,
+        "testFiles": 1,
+        "executableTestFiles": 1
+      },
+      "tested": [],
+      "untested": [],
+      "untestedJustified": []
     },
     "authorization": {
-      "tested": [],
-      "untestedJustified": [],
-      "untested": [],
+      "testFiles": [
+        {
+          "file": "packages/authorization/tests/authorization.test.ts",
+          "executable": true
+        }
+      ],
+      "referencedInTests": [],
+      "unreferenced": [],
       "typeOnly": [
         "AuthorizationDecision",
         "AuthorizationError",
@@ -95,12 +558,42 @@
         "RoleScope",
         "RoleSet",
         "ScopedRole"
-      ]
+      ],
+      "evidenceBreakdown": {
+        "asserted": [],
+        "invoked": [],
+        "imported": [],
+        "textual-reference": [],
+        "none": []
+      },
+      "disabledEvidence": [],
+      "symbols": {},
+      "totals": {
+        "runtime": 0,
+        "typeOnly": 10,
+        "referencedInTests": 0,
+        "unreferenced": 0,
+        "asserted": 0,
+        "invoked": 0,
+        "imported": 0,
+        "textual-reference": 0,
+        "none": 0,
+        "testFiles": 1,
+        "executableTestFiles": 1
+      },
+      "tested": [],
+      "untested": [],
+      "untestedJustified": []
     },
     "config": {
-      "tested": [],
-      "untestedJustified": [],
-      "untested": [],
+      "testFiles": [
+        {
+          "file": "packages/config/tests/config.test.ts",
+          "executable": true
+        }
+      ],
+      "referencedInTests": [],
+      "unreferenced": [],
       "typeOnly": [
         "ConfigError",
         "ConfigErrorCode",
@@ -117,10 +610,45 @@
         "ConfigValue",
         "RawConfigInput",
         "ReadableConfig"
-      ]
+      ],
+      "evidenceBreakdown": {
+        "asserted": [],
+        "invoked": [],
+        "imported": [],
+        "textual-reference": [],
+        "none": []
+      },
+      "disabledEvidence": [],
+      "symbols": {},
+      "totals": {
+        "runtime": 0,
+        "typeOnly": 15,
+        "referencedInTests": 0,
+        "unreferenced": 0,
+        "asserted": 0,
+        "invoked": 0,
+        "imported": 0,
+        "textual-reference": 0,
+        "none": 0,
+        "testFiles": 1,
+        "executableTestFiles": 1
+      },
+      "tested": [],
+      "untested": [],
+      "untestedJustified": []
     },
     "event-bus": {
-      "tested": [
+      "testFiles": [
+        {
+          "file": "packages/event-bus/tests/coverage-boost.test.ts",
+          "executable": true
+        },
+        {
+          "file": "packages/event-bus/tests/event-bus.test.ts",
+          "executable": true
+        }
+      ],
+      "referencedInTests": [
         "EventBusBuilder",
         "InMemoryEventBus",
         "MAX_TOPIC_SEGMENTS",
@@ -129,8 +657,7 @@
         "isValidEventTopic",
         "parseEventTopic"
       ],
-      "untestedJustified": [],
-      "untested": [],
+      "unreferenced": [],
       "typeOnly": [
         "EventBus",
         "EventBusError",
@@ -143,9 +670,481 @@
         "PublishMeta",
         "PublishReport",
         "Subscription"
-      ]
+      ],
+      "evidenceBreakdown": {
+        "asserted": [
+          "EventBusBuilder",
+          "InMemoryEventBus",
+          "MAX_TOPIC_SEGMENTS",
+          "MIN_TOPIC_SEGMENTS",
+          "createEventBus",
+          "isValidEventTopic",
+          "parseEventTopic"
+        ],
+        "invoked": [],
+        "imported": [],
+        "textual-reference": [],
+        "none": []
+      },
+      "disabledEvidence": [],
+      "symbols": {
+        "EventBusBuilder": {
+          "kind": "class",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/event-bus/tests/coverage-boost.test.ts",
+            "packages/event-bus/tests/event-bus.test.ts"
+          ]
+        },
+        "InMemoryEventBus": {
+          "kind": "class",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/event-bus/tests/coverage-boost.test.ts",
+            "packages/event-bus/tests/event-bus.test.ts"
+          ]
+        },
+        "MAX_TOPIC_SEGMENTS": {
+          "kind": "const",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/event-bus/tests/event-bus.test.ts"
+          ]
+        },
+        "MIN_TOPIC_SEGMENTS": {
+          "kind": "const",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/event-bus/tests/event-bus.test.ts"
+          ]
+        },
+        "createEventBus": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/event-bus/tests/coverage-boost.test.ts",
+            "packages/event-bus/tests/event-bus.test.ts"
+          ]
+        },
+        "isValidEventTopic": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/event-bus/tests/event-bus.test.ts"
+          ]
+        },
+        "parseEventTopic": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/event-bus/tests/event-bus.test.ts"
+          ]
+        }
+      },
+      "totals": {
+        "runtime": 7,
+        "typeOnly": 11,
+        "referencedInTests": 7,
+        "unreferenced": 0,
+        "asserted": 7,
+        "invoked": 0,
+        "imported": 0,
+        "textual-reference": 0,
+        "none": 0,
+        "testFiles": 2,
+        "executableTestFiles": 2
+      },
+      "tested": [
+        "EventBusBuilder",
+        "InMemoryEventBus",
+        "MAX_TOPIC_SEGMENTS",
+        "MIN_TOPIC_SEGMENTS",
+        "createEventBus",
+        "isValidEventTopic",
+        "parseEventTopic"
+      ],
+      "untested": [],
+      "untestedJustified": []
     },
     "guardrails": {
+      "testFiles": [
+        {
+          "file": "packages/guardrails/tests/guardrails.test.ts",
+          "executable": true
+        },
+        {
+          "file": "packages/guardrails/tests/public-api.test.ts",
+          "executable": true
+        }
+      ],
+      "referencedInTests": [
+        "EMPTY_PATTERN_SET",
+        "POLICY_ORDER",
+        "comparePolicy",
+        "createPatternSet",
+        "definePattern",
+        "detect",
+        "detectAll",
+        "escalatePolicy",
+        "escapeRegExp",
+        "filterPatternSet",
+        "isAtLeast",
+        "isGuardrailPolicy",
+        "keywordPattern",
+        "literalPattern",
+        "mergePatternSets",
+        "normalizeForDetection",
+        "policyRank",
+        "resolvePolicy",
+        "stripInvisible",
+        "wrapFields",
+        "wrapUserContent"
+      ],
+      "unreferenced": [],
+      "typeOnly": [
+        "DetectOptions",
+        "DetectionMatch",
+        "DetectionResult",
+        "GuardrailPolicy",
+        "NormalizeOptions",
+        "Pattern",
+        "PatternSet",
+        "PatternTarget",
+        "WrapFieldsOptions",
+        "WrapOptions"
+      ],
+      "evidenceBreakdown": {
+        "asserted": [
+          "EMPTY_PATTERN_SET",
+          "POLICY_ORDER",
+          "comparePolicy",
+          "createPatternSet",
+          "definePattern",
+          "detect",
+          "detectAll",
+          "escalatePolicy",
+          "escapeRegExp",
+          "filterPatternSet",
+          "isAtLeast",
+          "isGuardrailPolicy",
+          "keywordPattern",
+          "literalPattern",
+          "mergePatternSets",
+          "normalizeForDetection",
+          "policyRank",
+          "resolvePolicy",
+          "stripInvisible",
+          "wrapFields",
+          "wrapUserContent"
+        ],
+        "invoked": [],
+        "imported": [],
+        "textual-reference": [],
+        "none": []
+      },
+      "disabledEvidence": [],
+      "symbols": {
+        "EMPTY_PATTERN_SET": {
+          "kind": "const",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/guardrails/tests/guardrails.test.ts"
+          ]
+        },
+        "POLICY_ORDER": {
+          "kind": "const",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/guardrails/tests/public-api.test.ts"
+          ]
+        },
+        "comparePolicy": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/guardrails/tests/public-api.test.ts"
+          ]
+        },
+        "createPatternSet": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/guardrails/tests/guardrails.test.ts"
+          ]
+        },
+        "definePattern": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/guardrails/tests/public-api.test.ts"
+          ]
+        },
+        "detect": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/guardrails/tests/guardrails.test.ts"
+          ]
+        },
+        "detectAll": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/guardrails/tests/guardrails.test.ts"
+          ]
+        },
+        "escalatePolicy": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/guardrails/tests/guardrails.test.ts"
+          ]
+        },
+        "escapeRegExp": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/guardrails/tests/guardrails.test.ts"
+          ]
+        },
+        "filterPatternSet": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/guardrails/tests/guardrails.test.ts"
+          ]
+        },
+        "isAtLeast": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/guardrails/tests/guardrails.test.ts"
+          ]
+        },
+        "isGuardrailPolicy": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/guardrails/tests/guardrails.test.ts"
+          ]
+        },
+        "keywordPattern": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/guardrails/tests/guardrails.test.ts"
+          ]
+        },
+        "literalPattern": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/guardrails/tests/guardrails.test.ts"
+          ]
+        },
+        "mergePatternSets": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/guardrails/tests/guardrails.test.ts"
+          ]
+        },
+        "normalizeForDetection": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/guardrails/tests/guardrails.test.ts"
+          ]
+        },
+        "policyRank": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/guardrails/tests/guardrails.test.ts"
+          ]
+        },
+        "resolvePolicy": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/guardrails/tests/guardrails.test.ts"
+          ]
+        },
+        "stripInvisible": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/guardrails/tests/guardrails.test.ts"
+          ]
+        },
+        "wrapFields": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/guardrails/tests/guardrails.test.ts"
+          ]
+        },
+        "wrapUserContent": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/guardrails/tests/guardrails.test.ts"
+          ]
+        }
+      },
+      "totals": {
+        "runtime": 21,
+        "typeOnly": 10,
+        "referencedInTests": 21,
+        "unreferenced": 0,
+        "asserted": 21,
+        "invoked": 0,
+        "imported": 0,
+        "textual-reference": 0,
+        "none": 0,
+        "testFiles": 2,
+        "executableTestFiles": 2
+      },
       "tested": [
         "EMPTY_PATTERN_SET",
         "POLICY_ORDER",
@@ -169,23 +1168,21 @@
         "wrapFields",
         "wrapUserContent"
       ],
-      "untestedJustified": [],
       "untested": [],
-      "typeOnly": [
-        "DetectOptions",
-        "DetectionMatch",
-        "DetectionResult",
-        "GuardrailPolicy",
-        "NormalizeOptions",
-        "Pattern",
-        "PatternSet",
-        "PatternTarget",
-        "WrapFieldsOptions",
-        "WrapOptions"
-      ]
+      "untestedJustified": []
     },
     "hub-trust": {
-      "tested": [
+      "testFiles": [
+        {
+          "file": "packages/hub-trust/tests/public-api.test.ts",
+          "executable": true
+        },
+        {
+          "file": "packages/hub-trust/tests/trust.test.ts",
+          "executable": true
+        }
+      ],
+      "referencedInTests": [
         "DEFAULT_TRUST_WEIGHTS",
         "FORBIDDEN_TRUST_INPUT_KEYS",
         "PROTECTED_SCORE_KEYS",
@@ -206,8 +1203,7 @@
         "withTrustMetadata",
         "withTrustMetadataList"
       ],
-      "untestedJustified": [],
-      "untested": [],
+      "unreferenced": [],
       "typeOnly": [
         "Availability",
         "Certification",
@@ -233,12 +1229,316 @@
         "TrustScoreWeights",
         "VerificationSource",
         "VerificationStatus"
-      ]
+      ],
+      "evidenceBreakdown": {
+        "asserted": [
+          "DEFAULT_TRUST_WEIGHTS",
+          "FORBIDDEN_TRUST_INPUT_KEYS",
+          "PROTECTED_SCORE_KEYS",
+          "auditTrustNeutrality",
+          "buildTrustScore",
+          "canonicalize",
+          "explanationItem",
+          "fingerprint",
+          "isForbiddenTrustKey",
+          "parseTrustProfile",
+          "sanitizeTrustExtensions",
+          "serializeTrustProfile",
+          "serializeTrustScore",
+          "stableStringify",
+          "toTrustMetadata",
+          "trustProfileFingerprint",
+          "withTrustMetadata",
+          "withTrustMetadataList"
+        ],
+        "invoked": [
+          "emptyTrustProfile"
+        ],
+        "imported": [],
+        "textual-reference": [],
+        "none": []
+      },
+      "disabledEvidence": [],
+      "symbols": {
+        "DEFAULT_TRUST_WEIGHTS": {
+          "kind": "const",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/hub-trust/tests/public-api.test.ts"
+          ]
+        },
+        "FORBIDDEN_TRUST_INPUT_KEYS": {
+          "kind": "const",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/hub-trust/tests/public-api.test.ts"
+          ]
+        },
+        "PROTECTED_SCORE_KEYS": {
+          "kind": "const",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/hub-trust/tests/public-api.test.ts"
+          ]
+        },
+        "auditTrustNeutrality": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/hub-trust/tests/trust.test.ts"
+          ]
+        },
+        "buildTrustScore": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/hub-trust/tests/public-api.test.ts",
+            "packages/hub-trust/tests/trust.test.ts"
+          ]
+        },
+        "canonicalize": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/hub-trust/tests/public-api.test.ts"
+          ]
+        },
+        "emptyTrustProfile": {
+          "kind": "function",
+          "level": "invoked",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": false,
+          "status": "needs-manual-review",
+          "files": [
+            "packages/hub-trust/tests/public-api.test.ts",
+            "packages/hub-trust/tests/trust.test.ts"
+          ]
+        },
+        "explanationItem": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/hub-trust/tests/public-api.test.ts"
+          ]
+        },
+        "fingerprint": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/hub-trust/tests/public-api.test.ts",
+            "packages/hub-trust/tests/trust.test.ts"
+          ]
+        },
+        "isForbiddenTrustKey": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/hub-trust/tests/public-api.test.ts"
+          ]
+        },
+        "parseTrustProfile": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/hub-trust/tests/trust.test.ts"
+          ]
+        },
+        "sanitizeTrustExtensions": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/hub-trust/tests/trust.test.ts"
+          ]
+        },
+        "serializeTrustProfile": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/hub-trust/tests/trust.test.ts"
+          ]
+        },
+        "serializeTrustScore": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/hub-trust/tests/public-api.test.ts"
+          ]
+        },
+        "stableStringify": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/hub-trust/tests/public-api.test.ts"
+          ]
+        },
+        "toTrustMetadata": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/hub-trust/tests/public-api.test.ts"
+          ]
+        },
+        "trustProfileFingerprint": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/hub-trust/tests/public-api.test.ts",
+            "packages/hub-trust/tests/trust.test.ts"
+          ]
+        },
+        "withTrustMetadata": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/hub-trust/tests/trust.test.ts"
+          ]
+        },
+        "withTrustMetadataList": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/hub-trust/tests/trust.test.ts"
+          ]
+        }
+      },
+      "totals": {
+        "runtime": 19,
+        "typeOnly": 24,
+        "referencedInTests": 19,
+        "unreferenced": 0,
+        "asserted": 18,
+        "invoked": 1,
+        "imported": 0,
+        "textual-reference": 0,
+        "none": 0,
+        "testFiles": 2,
+        "executableTestFiles": 2
+      },
+      "tested": [
+        "DEFAULT_TRUST_WEIGHTS",
+        "FORBIDDEN_TRUST_INPUT_KEYS",
+        "PROTECTED_SCORE_KEYS",
+        "auditTrustNeutrality",
+        "buildTrustScore",
+        "canonicalize",
+        "emptyTrustProfile",
+        "explanationItem",
+        "fingerprint",
+        "isForbiddenTrustKey",
+        "parseTrustProfile",
+        "sanitizeTrustExtensions",
+        "serializeTrustProfile",
+        "serializeTrustScore",
+        "stableStringify",
+        "toTrustMetadata",
+        "trustProfileFingerprint",
+        "withTrustMetadata",
+        "withTrustMetadataList"
+      ],
+      "untested": [],
+      "untestedJustified": []
     },
     "identity": {
-      "tested": [],
-      "untestedJustified": [],
-      "untested": [],
+      "testFiles": [
+        {
+          "file": "packages/identity/tests/identity.test.ts",
+          "executable": true
+        }
+      ],
+      "referencedInTests": [],
+      "unreferenced": [],
       "typeOnly": [
         "CoreIdentity",
         "CoreIdentityPort",
@@ -250,10 +1550,45 @@
         "IdentityProfile",
         "IdentityRef",
         "IdentityStatus"
-      ]
+      ],
+      "evidenceBreakdown": {
+        "asserted": [],
+        "invoked": [],
+        "imported": [],
+        "textual-reference": [],
+        "none": []
+      },
+      "disabledEvidence": [],
+      "symbols": {},
+      "totals": {
+        "runtime": 0,
+        "typeOnly": 10,
+        "referencedInTests": 0,
+        "unreferenced": 0,
+        "asserted": 0,
+        "invoked": 0,
+        "imported": 0,
+        "textual-reference": 0,
+        "none": 0,
+        "testFiles": 1,
+        "executableTestFiles": 1
+      },
+      "tested": [],
+      "untested": [],
+      "untestedJustified": []
     },
     "kernel": {
-      "tested": [
+      "testFiles": [
+        {
+          "file": "packages/kernel/tests/kernel.test.ts",
+          "executable": true
+        },
+        {
+          "file": "packages/kernel/tests/version.test.ts",
+          "executable": true
+        }
+      ],
+      "referencedInTests": [
         "LIFECYCLE_HOOKS",
         "LIFECYCLE_TRANSITIONS",
         "canTransition",
@@ -261,8 +1596,7 @@
         "isStable",
         "toCapabilityKey"
       ],
-      "untestedJustified": [],
-      "untested": [],
+      "unreferenced": [],
       "typeOnly": [
         "Capability",
         "CapabilityDescriptor",
@@ -297,10 +1631,146 @@
         "ModuleState",
         "RegisterOptions",
         "SemVer"
-      ]
+      ],
+      "evidenceBreakdown": {
+        "asserted": [
+          "LIFECYCLE_HOOKS",
+          "LIFECYCLE_TRANSITIONS",
+          "canTransition",
+          "compareSemVer",
+          "isStable",
+          "toCapabilityKey"
+        ],
+        "invoked": [],
+        "imported": [],
+        "textual-reference": [],
+        "none": []
+      },
+      "disabledEvidence": [],
+      "symbols": {
+        "LIFECYCLE_HOOKS": {
+          "kind": "const",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/kernel/tests/kernel.test.ts"
+          ]
+        },
+        "LIFECYCLE_TRANSITIONS": {
+          "kind": "const",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/kernel/tests/kernel.test.ts"
+          ]
+        },
+        "canTransition": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/kernel/tests/kernel.test.ts"
+          ]
+        },
+        "compareSemVer": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/kernel/tests/kernel.test.ts",
+            "packages/kernel/tests/version.test.ts"
+          ]
+        },
+        "isStable": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/kernel/tests/kernel.test.ts",
+            "packages/kernel/tests/version.test.ts"
+          ]
+        },
+        "toCapabilityKey": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/kernel/tests/kernel.test.ts"
+          ]
+        }
+      },
+      "totals": {
+        "runtime": 6,
+        "typeOnly": 33,
+        "referencedInTests": 6,
+        "unreferenced": 0,
+        "asserted": 6,
+        "invoked": 0,
+        "imported": 0,
+        "textual-reference": 0,
+        "none": 0,
+        "testFiles": 2,
+        "executableTestFiles": 2
+      },
+      "tested": [
+        "LIFECYCLE_HOOKS",
+        "LIFECYCLE_TRANSITIONS",
+        "canTransition",
+        "compareSemVer",
+        "isStable",
+        "toCapabilityKey"
+      ],
+      "untested": [],
+      "untestedJustified": []
     },
     "metrics": {
-      "tested": [
+      "testFiles": [
+        {
+          "file": "packages/metrics/tests/metrics.test.ts",
+          "executable": true
+        },
+        {
+          "file": "packages/metrics/tests/opentelemetry-exporter.test.ts",
+          "executable": true
+        },
+        {
+          "file": "packages/metrics/tests/prometheus-exporter.test.ts",
+          "executable": true
+        },
+        {
+          "file": "packages/metrics/tests/public-api.test.ts",
+          "executable": true
+        },
+        {
+          "file": "packages/metrics/tests/registry.test.ts",
+          "executable": true
+        }
+      ],
+      "referencedInTests": [
         "ConsoleExporter",
         "MetricSampler",
         "MetricsRegistry",
@@ -318,8 +1788,7 @@
         "seriesKey",
         "unlimitedCardinalityPolicy"
       ],
-      "untestedJustified": [],
-      "untested": [],
+      "unreferenced": [],
       "typeOnly": [
         "CardinalityDecision",
         "CardinalityPolicy",
@@ -345,10 +1814,281 @@
         "SampleDecisionReason",
         "SamplingPolicy",
         "SeriesTouchResult"
-      ]
+      ],
+      "evidenceBreakdown": {
+        "asserted": [
+          "ConsoleExporter",
+          "MetricSampler",
+          "MetricsRegistry",
+          "OpenTelemetryExporter",
+          "PrometheusExporter",
+          "alwaysSampler",
+          "createMetricsRegistry",
+          "createSeriesRegistry",
+          "everyNSampler",
+          "lruCardinalityPolicy",
+          "neverSampler",
+          "perKindSampler",
+          "probabilisticSampler",
+          "seriesKey",
+          "unlimitedCardinalityPolicy"
+        ],
+        "invoked": [],
+        "imported": [],
+        "textual-reference": [
+          "SeriesRegistry"
+        ],
+        "none": []
+      },
+      "disabledEvidence": [],
+      "symbols": {
+        "ConsoleExporter": {
+          "kind": "class",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/metrics/tests/metrics.test.ts"
+          ]
+        },
+        "MetricSampler": {
+          "kind": "class",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/metrics/tests/metrics.test.ts"
+          ]
+        },
+        "MetricsRegistry": {
+          "kind": "class",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/metrics/tests/metrics.test.ts",
+            "packages/metrics/tests/registry.test.ts"
+          ]
+        },
+        "OpenTelemetryExporter": {
+          "kind": "class",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/metrics/tests/metrics.test.ts",
+            "packages/metrics/tests/opentelemetry-exporter.test.ts"
+          ]
+        },
+        "PrometheusExporter": {
+          "kind": "class",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/metrics/tests/metrics.test.ts",
+            "packages/metrics/tests/prometheus-exporter.test.ts"
+          ]
+        },
+        "SeriesRegistry": {
+          "kind": "class",
+          "level": "textual-reference",
+          "textualReference": true,
+          "imported": false,
+          "invoked": false,
+          "asserted": false,
+          "status": "needs-manual-review",
+          "files": [
+            "packages/metrics/tests/metrics.test.ts"
+          ]
+        },
+        "alwaysSampler": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/metrics/tests/metrics.test.ts"
+          ]
+        },
+        "createMetricsRegistry": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/metrics/tests/metrics.test.ts",
+            "packages/metrics/tests/registry.test.ts"
+          ]
+        },
+        "createSeriesRegistry": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/metrics/tests/metrics.test.ts"
+          ]
+        },
+        "everyNSampler": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/metrics/tests/public-api.test.ts"
+          ]
+        },
+        "lruCardinalityPolicy": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/metrics/tests/metrics.test.ts"
+          ]
+        },
+        "neverSampler": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/metrics/tests/metrics.test.ts"
+          ]
+        },
+        "perKindSampler": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/metrics/tests/metrics.test.ts"
+          ]
+        },
+        "probabilisticSampler": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/metrics/tests/public-api.test.ts"
+          ]
+        },
+        "seriesKey": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/metrics/tests/metrics.test.ts"
+          ]
+        },
+        "unlimitedCardinalityPolicy": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/metrics/tests/metrics.test.ts"
+          ]
+        }
+      },
+      "totals": {
+        "runtime": 16,
+        "typeOnly": 24,
+        "referencedInTests": 16,
+        "unreferenced": 0,
+        "asserted": 15,
+        "invoked": 0,
+        "imported": 0,
+        "textual-reference": 1,
+        "none": 0,
+        "testFiles": 5,
+        "executableTestFiles": 5
+      },
+      "tested": [
+        "ConsoleExporter",
+        "MetricSampler",
+        "MetricsRegistry",
+        "OpenTelemetryExporter",
+        "PrometheusExporter",
+        "SeriesRegistry",
+        "alwaysSampler",
+        "createMetricsRegistry",
+        "createSeriesRegistry",
+        "everyNSampler",
+        "lruCardinalityPolicy",
+        "neverSampler",
+        "perKindSampler",
+        "probabilisticSampler",
+        "seriesKey",
+        "unlimitedCardinalityPolicy"
+      ],
+      "untested": [],
+      "untestedJustified": []
     },
     "notifications": {
-      "tested": [
+      "testFiles": [
+        {
+          "file": "packages/notifications/tests/coverage-boost.test.ts",
+          "executable": true
+        },
+        {
+          "file": "packages/notifications/tests/notifications.test.ts",
+          "executable": true
+        },
+        {
+          "file": "packages/notifications/tests/public-api.test.ts",
+          "executable": true
+        }
+      ],
+      "referencedInTests": [
         "DEFAULT_OPTIMIZER_CONFIG",
         "MEDIUM_DELAY_MS",
         "SEEN_MESSAGES_CAP",
@@ -366,8 +2106,7 @@
         "rememberMessage",
         "shouldDeferMedium"
       ],
-      "untestedJustified": [],
-      "untested": [],
+      "unreferenced": [],
       "typeOnly": [
         "BuildPayloadOptions",
         "DispatchReport",
@@ -390,10 +2129,286 @@
         "OptimizerState",
         "OptimizerStats",
         "SeenMessages"
-      ]
+      ],
+      "evidenceBreakdown": {
+        "asserted": [
+          "DEFAULT_OPTIMIZER_CONFIG",
+          "MEDIUM_DELAY_MS",
+          "SEEN_MESSAGES_CAP",
+          "buildNotificationPayload",
+          "cancelNotification",
+          "classifyPriority",
+          "createOptimizerState",
+          "createSeenMessages",
+          "decideChannels",
+          "dispatchNotification",
+          "evaluateDelivery",
+          "isDispatchable",
+          "optimizerStats",
+          "preemptsPendingMedium",
+          "rememberMessage",
+          "shouldDeferMedium"
+        ],
+        "invoked": [],
+        "imported": [],
+        "textual-reference": [],
+        "none": []
+      },
+      "disabledEvidence": [],
+      "symbols": {
+        "DEFAULT_OPTIMIZER_CONFIG": {
+          "kind": "const",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/notifications/tests/coverage-boost.test.ts",
+            "packages/notifications/tests/public-api.test.ts"
+          ]
+        },
+        "MEDIUM_DELAY_MS": {
+          "kind": "const",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/notifications/tests/public-api.test.ts"
+          ]
+        },
+        "SEEN_MESSAGES_CAP": {
+          "kind": "const",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/notifications/tests/public-api.test.ts"
+          ]
+        },
+        "buildNotificationPayload": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/notifications/tests/notifications.test.ts"
+          ]
+        },
+        "cancelNotification": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/notifications/tests/coverage-boost.test.ts",
+            "packages/notifications/tests/public-api.test.ts"
+          ]
+        },
+        "classifyPriority": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/notifications/tests/notifications.test.ts"
+          ]
+        },
+        "createOptimizerState": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/notifications/tests/coverage-boost.test.ts",
+            "packages/notifications/tests/notifications.test.ts",
+            "packages/notifications/tests/public-api.test.ts"
+          ]
+        },
+        "createSeenMessages": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/notifications/tests/coverage-boost.test.ts",
+            "packages/notifications/tests/notifications.test.ts"
+          ]
+        },
+        "decideChannels": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/notifications/tests/notifications.test.ts"
+          ]
+        },
+        "dispatchNotification": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/notifications/tests/coverage-boost.test.ts",
+            "packages/notifications/tests/public-api.test.ts"
+          ]
+        },
+        "evaluateDelivery": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/notifications/tests/coverage-boost.test.ts",
+            "packages/notifications/tests/notifications.test.ts",
+            "packages/notifications/tests/public-api.test.ts"
+          ]
+        },
+        "isDispatchable": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/notifications/tests/public-api.test.ts"
+          ]
+        },
+        "optimizerStats": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/notifications/tests/coverage-boost.test.ts",
+            "packages/notifications/tests/public-api.test.ts"
+          ]
+        },
+        "preemptsPendingMedium": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/notifications/tests/notifications.test.ts"
+          ]
+        },
+        "rememberMessage": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/notifications/tests/coverage-boost.test.ts",
+            "packages/notifications/tests/notifications.test.ts"
+          ]
+        },
+        "shouldDeferMedium": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/notifications/tests/notifications.test.ts"
+          ]
+        }
+      },
+      "totals": {
+        "runtime": 16,
+        "typeOnly": 21,
+        "referencedInTests": 16,
+        "unreferenced": 0,
+        "asserted": 16,
+        "invoked": 0,
+        "imported": 0,
+        "textual-reference": 0,
+        "none": 0,
+        "testFiles": 3,
+        "executableTestFiles": 3
+      },
+      "tested": [
+        "DEFAULT_OPTIMIZER_CONFIG",
+        "MEDIUM_DELAY_MS",
+        "SEEN_MESSAGES_CAP",
+        "buildNotificationPayload",
+        "cancelNotification",
+        "classifyPriority",
+        "createOptimizerState",
+        "createSeenMessages",
+        "decideChannels",
+        "dispatchNotification",
+        "evaluateDelivery",
+        "isDispatchable",
+        "optimizerStats",
+        "preemptsPendingMedium",
+        "rememberMessage",
+        "shouldDeferMedium"
+      ],
+      "untested": [],
+      "untestedJustified": []
     },
     "observability": {
-      "tested": [
+      "testFiles": [
+        {
+          "file": "packages/observability/tests/coverage-boost.test.ts",
+          "executable": true
+        },
+        {
+          "file": "packages/observability/tests/observability.test.ts",
+          "executable": true
+        },
+        {
+          "file": "packages/observability/tests/public-api.test.ts",
+          "executable": true
+        }
+      ],
+      "referencedInTests": [
         "ExporterHealth",
         "InMemoryHealthRegistry",
         "MetricsHealthChecker",
@@ -407,8 +2422,7 @@
         "createNoopObservability",
         "evaluateRuntimeHealth"
       ],
-      "untestedJustified": [],
-      "untested": [],
+      "unreferenced": [],
       "typeOnly": [
         "ExporterHealthOptions",
         "ExporterHealthSnapshot",
@@ -437,12 +2451,221 @@
         "RuntimeProviderHealthSnapshot",
         "TraceSpan",
         "Tracer"
-      ]
+      ],
+      "evidenceBreakdown": {
+        "asserted": [
+          "ExporterHealth",
+          "InMemoryHealthRegistry",
+          "MetricsHealthChecker",
+          "NOOP_SPAN",
+          "NOOP_TRACER",
+          "createExporterHealth",
+          "createKernelLogger",
+          "createNoopObservability",
+          "evaluateRuntimeHealth"
+        ],
+        "invoked": [],
+        "imported": [
+          "NOOP_LOGGER",
+          "NOOP_METRICS",
+          "NOOP_OBSERVABILITY"
+        ],
+        "textual-reference": [],
+        "none": []
+      },
+      "disabledEvidence": [],
+      "symbols": {
+        "ExporterHealth": {
+          "kind": "class",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/observability/tests/coverage-boost.test.ts",
+            "packages/observability/tests/observability.test.ts"
+          ]
+        },
+        "InMemoryHealthRegistry": {
+          "kind": "class",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/observability/tests/coverage-boost.test.ts",
+            "packages/observability/tests/observability.test.ts"
+          ]
+        },
+        "MetricsHealthChecker": {
+          "kind": "class",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/observability/tests/coverage-boost.test.ts",
+            "packages/observability/tests/observability.test.ts"
+          ]
+        },
+        "NOOP_LOGGER": {
+          "kind": "const",
+          "level": "imported",
+          "textualReference": true,
+          "imported": true,
+          "invoked": false,
+          "asserted": false,
+          "status": "needs-manual-review",
+          "files": [
+            "packages/observability/tests/observability.test.ts"
+          ]
+        },
+        "NOOP_METRICS": {
+          "kind": "const",
+          "level": "imported",
+          "textualReference": true,
+          "imported": true,
+          "invoked": false,
+          "asserted": false,
+          "status": "needs-manual-review",
+          "files": [
+            "packages/observability/tests/observability.test.ts"
+          ]
+        },
+        "NOOP_OBSERVABILITY": {
+          "kind": "const",
+          "level": "imported",
+          "textualReference": true,
+          "imported": true,
+          "invoked": false,
+          "asserted": false,
+          "status": "needs-manual-review",
+          "files": [
+            "packages/observability/tests/observability.test.ts"
+          ]
+        },
+        "NOOP_SPAN": {
+          "kind": "const",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/observability/tests/public-api.test.ts"
+          ]
+        },
+        "NOOP_TRACER": {
+          "kind": "const",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/observability/tests/public-api.test.ts"
+          ]
+        },
+        "createExporterHealth": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/observability/tests/coverage-boost.test.ts",
+            "packages/observability/tests/public-api.test.ts"
+          ]
+        },
+        "createKernelLogger": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/observability/tests/coverage-boost.test.ts",
+            "packages/observability/tests/observability.test.ts"
+          ]
+        },
+        "createNoopObservability": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/observability/tests/coverage-boost.test.ts",
+            "packages/observability/tests/observability.test.ts"
+          ]
+        },
+        "evaluateRuntimeHealth": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/observability/tests/coverage-boost.test.ts",
+            "packages/observability/tests/observability.test.ts"
+          ]
+        }
+      },
+      "totals": {
+        "runtime": 12,
+        "typeOnly": 27,
+        "referencedInTests": 12,
+        "unreferenced": 0,
+        "asserted": 9,
+        "invoked": 0,
+        "imported": 3,
+        "textual-reference": 0,
+        "none": 0,
+        "testFiles": 3,
+        "executableTestFiles": 3
+      },
+      "tested": [
+        "ExporterHealth",
+        "InMemoryHealthRegistry",
+        "MetricsHealthChecker",
+        "NOOP_LOGGER",
+        "NOOP_METRICS",
+        "NOOP_OBSERVABILITY",
+        "NOOP_SPAN",
+        "NOOP_TRACER",
+        "createExporterHealth",
+        "createKernelLogger",
+        "createNoopObservability",
+        "evaluateRuntimeHealth"
+      ],
+      "untested": [],
+      "untestedJustified": []
     },
     "ports": {
-      "tested": [],
-      "untestedJustified": [],
-      "untested": [],
+      "testFiles": [
+        {
+          "file": "packages/ports/tests/ports.test.ts",
+          "executable": true
+        }
+      ],
+      "referencedInTests": [],
+      "unreferenced": [],
       "typeOnly": [
         "ActorId",
         "AuthenticationCredentials",
@@ -470,12 +2693,42 @@
         "StorageUploadOptions",
         "Subscription",
         "VisionPort"
-      ]
+      ],
+      "evidenceBreakdown": {
+        "asserted": [],
+        "invoked": [],
+        "imported": [],
+        "textual-reference": [],
+        "none": []
+      },
+      "disabledEvidence": [],
+      "symbols": {},
+      "totals": {
+        "runtime": 0,
+        "typeOnly": 26,
+        "referencedInTests": 0,
+        "unreferenced": 0,
+        "asserted": 0,
+        "invoked": 0,
+        "imported": 0,
+        "textual-reference": 0,
+        "none": 0,
+        "testFiles": 1,
+        "executableTestFiles": 1
+      },
+      "tested": [],
+      "untested": [],
+      "untestedJustified": []
     },
     "realtime": {
-      "tested": [],
-      "untestedJustified": [],
-      "untested": [],
+      "testFiles": [
+        {
+          "file": "packages/realtime/tests/realtime.test.ts",
+          "executable": true
+        }
+      ],
+      "referencedInTests": [],
+      "unreferenced": [],
       "typeOnly": [
         "CoreRealtimePort",
         "RealtimeChangeEvent",
@@ -486,10 +2739,45 @@
         "RealtimeError",
         "RealtimeErrorCode",
         "RealtimeSubscriptionSpec"
-      ]
+      ],
+      "evidenceBreakdown": {
+        "asserted": [],
+        "invoked": [],
+        "imported": [],
+        "textual-reference": [],
+        "none": []
+      },
+      "disabledEvidence": [],
+      "symbols": {},
+      "totals": {
+        "runtime": 0,
+        "typeOnly": 9,
+        "referencedInTests": 0,
+        "unreferenced": 0,
+        "asserted": 0,
+        "invoked": 0,
+        "imported": 0,
+        "textual-reference": 0,
+        "none": 0,
+        "testFiles": 1,
+        "executableTestFiles": 1
+      },
+      "tested": [],
+      "untested": [],
+      "untestedJustified": []
     },
     "recommendation-engine": {
-      "tested": [
+      "testFiles": [
+        {
+          "file": "packages/recommendation-engine/tests/engine.test.ts",
+          "executable": true
+        },
+        {
+          "file": "packages/recommendation-engine/tests/public-api.test.ts",
+          "executable": true
+        }
+      ],
+      "referencedInTests": [
         "ALLOW",
         "PIPELINE_STAGES",
         "buildCatalog",
@@ -526,8 +2814,7 @@
         "toAttributeBag",
         "validateConfiguration"
       ],
-      "untestedJustified": [],
-      "untested": [],
+      "unreferenced": [],
       "typeOnly": [
         "AttributeBag",
         "AttributeValue",
@@ -587,10 +2874,535 @@
         "TrustAssessment",
         "TrustConfig",
         "TrustProvider"
-      ]
+      ],
+      "evidenceBreakdown": {
+        "asserted": [
+          "ALLOW",
+          "PIPELINE_STAGES",
+          "buildCatalog",
+          "canonicalize",
+          "capabilitiesOf",
+          "compareRanked",
+          "composeCatalog",
+          "computeSignals",
+          "contextDigestInput",
+          "createCollectingAuditor",
+          "createMatchingEngine",
+          "createNoopAuditor",
+          "createRankingEngine",
+          "createRecommendationEngine",
+          "createTrustProvider",
+          "defineEntityAdapter",
+          "effectiveLimit",
+          "fingerprint",
+          "hasTrust",
+          "matchEntity",
+          "mergeCodes",
+          "missingCapabilities",
+          "parsePlan",
+          "planFingerprint",
+          "policyApplies",
+          "rankEntity",
+          "readAttribute",
+          "runPipeline",
+          "serializePlan",
+          "signalValue",
+          "stableStringify",
+          "toAttributeBag",
+          "validateConfiguration"
+        ],
+        "invoked": [
+          "deny",
+          "fromPercentScore"
+        ],
+        "imported": [],
+        "textual-reference": [],
+        "none": []
+      },
+      "disabledEvidence": [],
+      "symbols": {
+        "ALLOW": {
+          "kind": "const",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/recommendation-engine/tests/public-api.test.ts"
+          ]
+        },
+        "PIPELINE_STAGES": {
+          "kind": "const",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/recommendation-engine/tests/public-api.test.ts"
+          ]
+        },
+        "buildCatalog": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/recommendation-engine/tests/engine.test.ts"
+          ]
+        },
+        "canonicalize": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/recommendation-engine/tests/public-api.test.ts"
+          ]
+        },
+        "capabilitiesOf": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/recommendation-engine/tests/public-api.test.ts"
+          ]
+        },
+        "compareRanked": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/recommendation-engine/tests/engine.test.ts"
+          ]
+        },
+        "composeCatalog": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/recommendation-engine/tests/engine.test.ts"
+          ]
+        },
+        "computeSignals": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/recommendation-engine/tests/public-api.test.ts"
+          ]
+        },
+        "contextDigestInput": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/recommendation-engine/tests/public-api.test.ts"
+          ]
+        },
+        "createCollectingAuditor": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/recommendation-engine/tests/engine.test.ts"
+          ]
+        },
+        "createMatchingEngine": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/recommendation-engine/tests/public-api.test.ts"
+          ]
+        },
+        "createNoopAuditor": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/recommendation-engine/tests/public-api.test.ts"
+          ]
+        },
+        "createRankingEngine": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/recommendation-engine/tests/public-api.test.ts"
+          ]
+        },
+        "createRecommendationEngine": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/recommendation-engine/tests/engine.test.ts"
+          ]
+        },
+        "createTrustProvider": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/recommendation-engine/tests/engine.test.ts"
+          ]
+        },
+        "defineEntityAdapter": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/recommendation-engine/tests/engine.test.ts"
+          ]
+        },
+        "deny": {
+          "kind": "function",
+          "level": "invoked",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": false,
+          "status": "needs-manual-review",
+          "files": [
+            "packages/recommendation-engine/tests/engine.test.ts"
+          ]
+        },
+        "effectiveLimit": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/recommendation-engine/tests/public-api.test.ts"
+          ]
+        },
+        "fingerprint": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/recommendation-engine/tests/public-api.test.ts"
+          ]
+        },
+        "fromPercentScore": {
+          "kind": "function",
+          "level": "invoked",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": false,
+          "status": "needs-manual-review",
+          "files": [
+            "packages/recommendation-engine/tests/engine.test.ts"
+          ]
+        },
+        "hasTrust": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/recommendation-engine/tests/engine.test.ts"
+          ]
+        },
+        "matchEntity": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/recommendation-engine/tests/public-api.test.ts"
+          ]
+        },
+        "mergeCodes": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/recommendation-engine/tests/public-api.test.ts"
+          ]
+        },
+        "missingCapabilities": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/recommendation-engine/tests/public-api.test.ts"
+          ]
+        },
+        "parsePlan": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/recommendation-engine/tests/engine.test.ts"
+          ]
+        },
+        "planFingerprint": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/recommendation-engine/tests/public-api.test.ts"
+          ]
+        },
+        "policyApplies": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/recommendation-engine/tests/public-api.test.ts"
+          ]
+        },
+        "rankEntity": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/recommendation-engine/tests/public-api.test.ts"
+          ]
+        },
+        "readAttribute": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/recommendation-engine/tests/public-api.test.ts"
+          ]
+        },
+        "runPipeline": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/recommendation-engine/tests/public-api.test.ts"
+          ]
+        },
+        "serializePlan": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/recommendation-engine/tests/engine.test.ts"
+          ]
+        },
+        "signalValue": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/recommendation-engine/tests/public-api.test.ts"
+          ]
+        },
+        "stableStringify": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/recommendation-engine/tests/public-api.test.ts"
+          ]
+        },
+        "toAttributeBag": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/recommendation-engine/tests/engine.test.ts"
+          ]
+        },
+        "validateConfiguration": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/recommendation-engine/tests/engine.test.ts"
+          ]
+        }
+      },
+      "totals": {
+        "runtime": 35,
+        "typeOnly": 58,
+        "referencedInTests": 35,
+        "unreferenced": 0,
+        "asserted": 33,
+        "invoked": 2,
+        "imported": 0,
+        "textual-reference": 0,
+        "none": 0,
+        "testFiles": 2,
+        "executableTestFiles": 2
+      },
+      "tested": [
+        "ALLOW",
+        "PIPELINE_STAGES",
+        "buildCatalog",
+        "canonicalize",
+        "capabilitiesOf",
+        "compareRanked",
+        "composeCatalog",
+        "computeSignals",
+        "contextDigestInput",
+        "createCollectingAuditor",
+        "createMatchingEngine",
+        "createNoopAuditor",
+        "createRankingEngine",
+        "createRecommendationEngine",
+        "createTrustProvider",
+        "defineEntityAdapter",
+        "deny",
+        "effectiveLimit",
+        "fingerprint",
+        "fromPercentScore",
+        "hasTrust",
+        "matchEntity",
+        "mergeCodes",
+        "missingCapabilities",
+        "parsePlan",
+        "planFingerprint",
+        "policyApplies",
+        "rankEntity",
+        "readAttribute",
+        "runPipeline",
+        "serializePlan",
+        "signalValue",
+        "stableStringify",
+        "toAttributeBag",
+        "validateConfiguration"
+      ],
+      "untested": [],
+      "untestedJustified": []
     },
     "relationship-authorization": {
-      "tested": [
+      "testFiles": [
+        {
+          "file": "packages/relationship-authorization/tests/relationship-authorization.test.ts",
+          "executable": true
+        }
+      ],
+      "referencedInTests": [
         "evaluatePermission",
         "grantMatchesQuery",
         "isGrantActive",
@@ -598,8 +3410,7 @@
         "sameEntity",
         "scopeMatches"
       ],
-      "untestedJustified": [],
-      "untested": [],
+      "unreferenced": [],
       "typeOnly": [
         "CoreRelationshipAuthorizationPort",
         "EntityId",
@@ -618,9 +3429,882 @@
         "RelationshipAuthorizationErrorCode",
         "RelationshipDecision",
         "RevocationResult"
-      ]
+      ],
+      "evidenceBreakdown": {
+        "asserted": [
+          "evaluatePermission",
+          "grantMatchesQuery",
+          "isGrantActive",
+          "normalizeScope",
+          "sameEntity",
+          "scopeMatches"
+        ],
+        "invoked": [],
+        "imported": [],
+        "textual-reference": [],
+        "none": []
+      },
+      "disabledEvidence": [],
+      "symbols": {
+        "evaluatePermission": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/relationship-authorization/tests/relationship-authorization.test.ts"
+          ]
+        },
+        "grantMatchesQuery": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/relationship-authorization/tests/relationship-authorization.test.ts"
+          ]
+        },
+        "isGrantActive": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/relationship-authorization/tests/relationship-authorization.test.ts"
+          ]
+        },
+        "normalizeScope": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/relationship-authorization/tests/relationship-authorization.test.ts"
+          ]
+        },
+        "sameEntity": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/relationship-authorization/tests/relationship-authorization.test.ts"
+          ]
+        },
+        "scopeMatches": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/relationship-authorization/tests/relationship-authorization.test.ts"
+          ]
+        }
+      },
+      "totals": {
+        "runtime": 6,
+        "typeOnly": 17,
+        "referencedInTests": 6,
+        "unreferenced": 0,
+        "asserted": 6,
+        "invoked": 0,
+        "imported": 0,
+        "textual-reference": 0,
+        "none": 0,
+        "testFiles": 1,
+        "executableTestFiles": 1
+      },
+      "tested": [
+        "evaluatePermission",
+        "grantMatchesQuery",
+        "isGrantActive",
+        "normalizeScope",
+        "sameEntity",
+        "scopeMatches"
+      ],
+      "untested": [],
+      "untestedJustified": []
     },
     "runtime": {
+      "testFiles": [
+        {
+          "file": "packages/runtime/tests/capability-registry.test.ts",
+          "executable": true
+        },
+        {
+          "file": "packages/runtime/tests/config-store.test.ts",
+          "executable": true
+        },
+        {
+          "file": "packages/runtime/tests/kernel-runtime.test.ts",
+          "executable": true
+        },
+        {
+          "file": "packages/runtime/tests/module-manager.test.ts",
+          "executable": true
+        },
+        {
+          "file": "packages/runtime/tests/public-api.test.ts",
+          "executable": true
+        },
+        {
+          "file": "packages/runtime/tests/runtime-coordinator.test.ts",
+          "executable": true
+        },
+        {
+          "file": "packages/runtime/tests/runtime-selector.test.ts",
+          "executable": true
+        },
+        {
+          "file": "packages/runtime/tests/runtime.test.ts",
+          "executable": true
+        }
+      ],
+      "referencedInTests": [
+        "ConfigBuilder",
+        "ConfigSchemaBuilder",
+        "ConfigStore",
+        "CoreKernel",
+        "CoreKernelBuilder",
+        "DefaultCapabilityResolver",
+        "DefaultModuleManager",
+        "InMemoryCapabilityRegistry",
+        "InMemoryModuleRegistry",
+        "KEY_PATTERN",
+        "RETIREMENT_PHASES",
+        "RUNTIME_MODES",
+        "RUNTIME_NAME",
+        "RUNTIME_SELECTOR_KEY",
+        "RUNTIME_TRANSITIONS",
+        "RUNTIME_VERSION",
+        "RuntimeCoordinator",
+        "RuntimeSelector",
+        "canRuntimeTransition",
+        "checkRuntimeTransition",
+        "checkTransition",
+        "coreError",
+        "createBrand",
+        "createConfig",
+        "createKernel",
+        "defaultModeForPhase",
+        "defineConfigSchema",
+        "err",
+        "isConfigKey",
+        "isErr",
+        "isFiniteNumber",
+        "isNonEmptyString",
+        "isOk",
+        "isPlainObject",
+        "isRetirementPhase",
+        "isRuntimeMode",
+        "isValidSemVer",
+        "kernelBuilder",
+        "messageOf",
+        "ok",
+        "parseSemVer",
+        "requireFiniteNumber",
+        "requireNonEmptyString",
+        "retirementContractOf",
+        "runtimeContractOf",
+        "staticSource",
+        "whitelistSource"
+      ],
+      "unreferenced": [],
+      "typeOnly": [
+        "ConfigValueValidator",
+        "KillSwitchDetails",
+        "ModuleFailure",
+        "ModuleManagerOptions",
+        "RetirementContract",
+        "RetirementPhase",
+        "RuntimeApplyReport",
+        "RuntimeCoordinatorOptions",
+        "RuntimeDecision",
+        "RuntimeDecisionSource",
+        "RuntimeError",
+        "RuntimeErrorCode",
+        "RuntimeMode",
+        "RuntimeModeContract",
+        "RuntimeProvider",
+        "RuntimeProviderKind",
+        "RuntimeProviderState",
+        "RuntimeSelectorOptions",
+        "RuntimeState",
+        "RuntimeStop"
+      ],
+      "evidenceBreakdown": {
+        "asserted": [
+          "ConfigBuilder",
+          "ConfigSchemaBuilder",
+          "ConfigStore",
+          "CoreKernel",
+          "CoreKernelBuilder",
+          "DefaultCapabilityResolver",
+          "DefaultModuleManager",
+          "InMemoryCapabilityRegistry",
+          "InMemoryModuleRegistry",
+          "KEY_PATTERN",
+          "RETIREMENT_PHASES",
+          "RUNTIME_MODES",
+          "RUNTIME_NAME",
+          "RUNTIME_SELECTOR_KEY",
+          "RUNTIME_TRANSITIONS",
+          "RUNTIME_VERSION",
+          "RuntimeCoordinator",
+          "RuntimeSelector",
+          "canRuntimeTransition",
+          "checkRuntimeTransition",
+          "checkTransition",
+          "coreError",
+          "createBrand",
+          "createConfig",
+          "createKernel",
+          "defaultModeForPhase",
+          "defineConfigSchema",
+          "err",
+          "isConfigKey",
+          "isErr",
+          "isFiniteNumber",
+          "isNonEmptyString",
+          "isOk",
+          "isPlainObject",
+          "isRetirementPhase",
+          "isRuntimeMode",
+          "isValidSemVer",
+          "kernelBuilder",
+          "messageOf",
+          "ok",
+          "parseSemVer",
+          "requireFiniteNumber",
+          "requireNonEmptyString",
+          "retirementContractOf",
+          "runtimeContractOf",
+          "staticSource",
+          "whitelistSource"
+        ],
+        "invoked": [],
+        "imported": [],
+        "textual-reference": [],
+        "none": []
+      },
+      "disabledEvidence": [],
+      "symbols": {
+        "ConfigBuilder": {
+          "kind": "class",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/runtime/tests/runtime.test.ts"
+          ]
+        },
+        "ConfigSchemaBuilder": {
+          "kind": "class",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/runtime/tests/runtime.test.ts"
+          ]
+        },
+        "ConfigStore": {
+          "kind": "class",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/runtime/tests/config-store.test.ts",
+            "packages/runtime/tests/runtime.test.ts"
+          ]
+        },
+        "CoreKernel": {
+          "kind": "class",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/runtime/tests/kernel-runtime.test.ts",
+            "packages/runtime/tests/public-api.test.ts"
+          ]
+        },
+        "CoreKernelBuilder": {
+          "kind": "class",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/runtime/tests/kernel-runtime.test.ts",
+            "packages/runtime/tests/public-api.test.ts"
+          ]
+        },
+        "DefaultCapabilityResolver": {
+          "kind": "class",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/runtime/tests/capability-registry.test.ts",
+            "packages/runtime/tests/runtime.test.ts"
+          ]
+        },
+        "DefaultModuleManager": {
+          "kind": "class",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/runtime/tests/module-manager.test.ts",
+            "packages/runtime/tests/runtime.test.ts"
+          ]
+        },
+        "InMemoryCapabilityRegistry": {
+          "kind": "class",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/runtime/tests/capability-registry.test.ts",
+            "packages/runtime/tests/kernel-runtime.test.ts",
+            "packages/runtime/tests/runtime.test.ts"
+          ]
+        },
+        "InMemoryModuleRegistry": {
+          "kind": "class",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/runtime/tests/module-manager.test.ts",
+            "packages/runtime/tests/runtime.test.ts"
+          ]
+        },
+        "KEY_PATTERN": {
+          "kind": "const",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/runtime/tests/public-api.test.ts"
+          ]
+        },
+        "RETIREMENT_PHASES": {
+          "kind": "const",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/runtime/tests/runtime.test.ts"
+          ]
+        },
+        "RUNTIME_MODES": {
+          "kind": "const",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/runtime/tests/runtime.test.ts"
+          ]
+        },
+        "RUNTIME_NAME": {
+          "kind": "const",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/runtime/tests/runtime.test.ts"
+          ]
+        },
+        "RUNTIME_SELECTOR_KEY": {
+          "kind": "const",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/runtime/tests/public-api.test.ts",
+            "packages/runtime/tests/runtime-selector.test.ts"
+          ]
+        },
+        "RUNTIME_TRANSITIONS": {
+          "kind": "const",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/runtime/tests/runtime.test.ts"
+          ]
+        },
+        "RUNTIME_VERSION": {
+          "kind": "const",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/runtime/tests/runtime.test.ts"
+          ]
+        },
+        "RuntimeCoordinator": {
+          "kind": "class",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/runtime/tests/runtime-coordinator.test.ts",
+            "packages/runtime/tests/runtime.test.ts"
+          ]
+        },
+        "RuntimeSelector": {
+          "kind": "class",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/runtime/tests/runtime-selector.test.ts",
+            "packages/runtime/tests/runtime.test.ts"
+          ]
+        },
+        "canRuntimeTransition": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/runtime/tests/runtime.test.ts"
+          ]
+        },
+        "checkRuntimeTransition": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/runtime/tests/runtime.test.ts"
+          ]
+        },
+        "checkTransition": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/runtime/tests/runtime.test.ts"
+          ]
+        },
+        "coreError": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/runtime/tests/public-api.test.ts"
+          ]
+        },
+        "createBrand": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/runtime/tests/runtime.test.ts"
+          ]
+        },
+        "createConfig": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/runtime/tests/runtime.test.ts"
+          ]
+        },
+        "createKernel": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/runtime/tests/kernel-runtime.test.ts",
+            "packages/runtime/tests/runtime.test.ts"
+          ]
+        },
+        "defaultModeForPhase": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/runtime/tests/runtime.test.ts"
+          ]
+        },
+        "defineConfigSchema": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/runtime/tests/runtime.test.ts"
+          ]
+        },
+        "err": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/runtime/tests/public-api.test.ts"
+          ]
+        },
+        "isConfigKey": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/runtime/tests/runtime.test.ts"
+          ]
+        },
+        "isErr": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/runtime/tests/public-api.test.ts"
+          ]
+        },
+        "isFiniteNumber": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/runtime/tests/runtime.test.ts"
+          ]
+        },
+        "isNonEmptyString": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/runtime/tests/runtime.test.ts"
+          ]
+        },
+        "isOk": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/runtime/tests/public-api.test.ts"
+          ]
+        },
+        "isPlainObject": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/runtime/tests/runtime.test.ts"
+          ]
+        },
+        "isRetirementPhase": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/runtime/tests/runtime.test.ts"
+          ]
+        },
+        "isRuntimeMode": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/runtime/tests/runtime.test.ts"
+          ]
+        },
+        "isValidSemVer": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/runtime/tests/runtime.test.ts"
+          ]
+        },
+        "kernelBuilder": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/runtime/tests/kernel-runtime.test.ts",
+            "packages/runtime/tests/runtime.test.ts"
+          ]
+        },
+        "messageOf": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/runtime/tests/public-api.test.ts"
+          ]
+        },
+        "ok": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/runtime/tests/capability-registry.test.ts",
+            "packages/runtime/tests/config-store.test.ts",
+            "packages/runtime/tests/kernel-runtime.test.ts",
+            "packages/runtime/tests/module-manager.test.ts",
+            "packages/runtime/tests/runtime-coordinator.test.ts",
+            "packages/runtime/tests/runtime.test.ts"
+          ]
+        },
+        "parseSemVer": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/runtime/tests/runtime.test.ts"
+          ]
+        },
+        "requireFiniteNumber": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/runtime/tests/runtime.test.ts"
+          ]
+        },
+        "requireNonEmptyString": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/runtime/tests/runtime.test.ts"
+          ]
+        },
+        "retirementContractOf": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/runtime/tests/runtime.test.ts"
+          ]
+        },
+        "runtimeContractOf": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/runtime/tests/runtime.test.ts"
+          ]
+        },
+        "staticSource": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/runtime/tests/config-store.test.ts",
+            "packages/runtime/tests/runtime.test.ts"
+          ]
+        },
+        "whitelistSource": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/runtime/tests/config-store.test.ts",
+            "packages/runtime/tests/runtime.test.ts"
+          ]
+        }
+      },
+      "totals": {
+        "runtime": 47,
+        "typeOnly": 20,
+        "referencedInTests": 47,
+        "unreferenced": 0,
+        "asserted": 47,
+        "invoked": 0,
+        "imported": 0,
+        "textual-reference": 0,
+        "none": 0,
+        "testFiles": 8,
+        "executableTestFiles": 8
+      },
       "tested": [
         "ConfigBuilder",
         "ConfigSchemaBuilder",
@@ -670,35 +4354,18 @@
         "staticSource",
         "whitelistSource"
       ],
-      "untestedJustified": [],
       "untested": [],
-      "typeOnly": [
-        "ConfigValueValidator",
-        "KillSwitchDetails",
-        "ModuleFailure",
-        "ModuleManagerOptions",
-        "RetirementContract",
-        "RetirementPhase",
-        "RuntimeApplyReport",
-        "RuntimeCoordinatorOptions",
-        "RuntimeDecision",
-        "RuntimeDecisionSource",
-        "RuntimeError",
-        "RuntimeErrorCode",
-        "RuntimeMode",
-        "RuntimeModeContract",
-        "RuntimeProvider",
-        "RuntimeProviderKind",
-        "RuntimeProviderState",
-        "RuntimeSelectorOptions",
-        "RuntimeState",
-        "RuntimeStop"
-      ]
+      "untestedJustified": []
     },
     "session": {
-      "tested": [],
-      "untestedJustified": [],
-      "untested": [],
+      "testFiles": [
+        {
+          "file": "packages/session/tests/session.test.ts",
+          "executable": true
+        }
+      ],
+      "referencedInTests": [],
+      "unreferenced": [],
       "typeOnly": [
         "CoreSessionRepositoryPort",
         "InsightSeverity",
@@ -720,12 +4387,42 @@
         "UniversalSessionInput",
         "UniversalSessionInsight",
         "UniversalSessionSummary"
-      ]
+      ],
+      "evidenceBreakdown": {
+        "asserted": [],
+        "invoked": [],
+        "imported": [],
+        "textual-reference": [],
+        "none": []
+      },
+      "disabledEvidence": [],
+      "symbols": {},
+      "totals": {
+        "runtime": 0,
+        "typeOnly": 20,
+        "referencedInTests": 0,
+        "unreferenced": 0,
+        "asserted": 0,
+        "invoked": 0,
+        "imported": 0,
+        "textual-reference": 0,
+        "none": 0,
+        "testFiles": 1,
+        "executableTestFiles": 1
+      },
+      "tested": [],
+      "untested": [],
+      "untestedJustified": []
     },
     "storage": {
-      "tested": [],
-      "untestedJustified": [],
-      "untested": [],
+      "testFiles": [
+        {
+          "file": "packages/storage/tests/storage.test.ts",
+          "executable": true
+        }
+      ],
+      "referencedInTests": [],
+      "unreferenced": [],
       "typeOnly": [
         "CoreStoragePort",
         "StorageAccessUrl",
@@ -738,12 +4435,42 @@
         "StorageObjectRef",
         "StorageUploadOptions",
         "StorageUploadOutcome"
-      ]
+      ],
+      "evidenceBreakdown": {
+        "asserted": [],
+        "invoked": [],
+        "imported": [],
+        "textual-reference": [],
+        "none": []
+      },
+      "disabledEvidence": [],
+      "symbols": {},
+      "totals": {
+        "runtime": 0,
+        "typeOnly": 11,
+        "referencedInTests": 0,
+        "unreferenced": 0,
+        "asserted": 0,
+        "invoked": 0,
+        "imported": 0,
+        "textual-reference": 0,
+        "none": 0,
+        "testFiles": 1,
+        "executableTestFiles": 1
+      },
+      "tested": [],
+      "untested": [],
+      "untestedJustified": []
     },
     "types": {
-      "tested": [],
-      "untestedJustified": [],
-      "untested": [],
+      "testFiles": [
+        {
+          "file": "packages/types/tests/types.test.ts",
+          "executable": true
+        }
+      ],
+      "referencedInTests": [],
+      "unreferenced": [],
       "typeOnly": [
         "AsyncResult",
         "Branded",
@@ -770,10 +4497,45 @@
         "Timestamp",
         "UUID",
         "Unbrand"
-      ]
+      ],
+      "evidenceBreakdown": {
+        "asserted": [],
+        "invoked": [],
+        "imported": [],
+        "textual-reference": [],
+        "none": []
+      },
+      "disabledEvidence": [],
+      "symbols": {},
+      "totals": {
+        "runtime": 0,
+        "typeOnly": 25,
+        "referencedInTests": 0,
+        "unreferenced": 0,
+        "asserted": 0,
+        "invoked": 0,
+        "imported": 0,
+        "textual-reference": 0,
+        "none": 0,
+        "testFiles": 1,
+        "executableTestFiles": 1
+      },
+      "tested": [],
+      "untested": [],
+      "untestedJustified": []
     },
     "vision": {
-      "tested": [
+      "testFiles": [
+        {
+          "file": "packages/vision/tests/public-api.test.ts",
+          "executable": true
+        },
+        {
+          "file": "packages/vision/tests/vision.test.ts",
+          "executable": true
+        }
+      ],
+      "referencedInTests": [
         "LANDMARK_INDEX",
         "SKELETON_EDGES",
         "angle2D",
@@ -792,8 +4554,7 @@
         "simpleVisibilityAverage",
         "visibilityAverage"
       ],
-      "untestedJustified": [],
-      "untested": [],
+      "unreferenced": [],
       "typeOnly": [
         "AccuracyVerdict",
         "AngleName",
@@ -831,7 +4592,273 @@
         "VisionErrorCode",
         "VisionFrameSource",
         "VisionLandmark"
-      ]
+      ],
+      "evidenceBreakdown": {
+        "asserted": [
+          "LANDMARK_INDEX",
+          "SKELETON_EDGES",
+          "angle2D",
+          "angleAtJoint",
+          "buildSimpleSnapshot",
+          "comparePose",
+          "comparisonToFrame",
+          "computeUserAnchor",
+          "extractAngles",
+          "extractJoints",
+          "extractSimpleAngles",
+          "extractSimpleJoints",
+          "projectToImage",
+          "resolveJointCue",
+          "scoreSession",
+          "simpleVisibilityAverage",
+          "visibilityAverage"
+        ],
+        "invoked": [],
+        "imported": [],
+        "textual-reference": [],
+        "none": []
+      },
+      "disabledEvidence": [],
+      "symbols": {
+        "LANDMARK_INDEX": {
+          "kind": "const",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/vision/tests/public-api.test.ts"
+          ]
+        },
+        "SKELETON_EDGES": {
+          "kind": "const",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/vision/tests/public-api.test.ts"
+          ]
+        },
+        "angle2D": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/vision/tests/vision.test.ts"
+          ]
+        },
+        "angleAtJoint": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/vision/tests/vision.test.ts"
+          ]
+        },
+        "buildSimpleSnapshot": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/vision/tests/vision.test.ts"
+          ]
+        },
+        "comparePose": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/vision/tests/vision.test.ts"
+          ]
+        },
+        "comparisonToFrame": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/vision/tests/public-api.test.ts"
+          ]
+        },
+        "computeUserAnchor": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/vision/tests/vision.test.ts"
+          ]
+        },
+        "extractAngles": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/vision/tests/public-api.test.ts"
+          ]
+        },
+        "extractJoints": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/vision/tests/vision.test.ts"
+          ]
+        },
+        "extractSimpleAngles": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/vision/tests/public-api.test.ts"
+          ]
+        },
+        "extractSimpleJoints": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/vision/tests/public-api.test.ts"
+          ]
+        },
+        "projectToImage": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/vision/tests/vision.test.ts"
+          ]
+        },
+        "resolveJointCue": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/vision/tests/vision.test.ts"
+          ]
+        },
+        "scoreSession": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/vision/tests/vision.test.ts"
+          ]
+        },
+        "simpleVisibilityAverage": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/vision/tests/public-api.test.ts"
+          ]
+        },
+        "visibilityAverage": {
+          "kind": "function",
+          "level": "asserted",
+          "textualReference": true,
+          "imported": true,
+          "invoked": true,
+          "asserted": true,
+          "status": "asserted",
+          "files": [
+            "packages/vision/tests/vision.test.ts"
+          ]
+        }
+      },
+      "totals": {
+        "runtime": 17,
+        "typeOnly": 36,
+        "referencedInTests": 17,
+        "unreferenced": 0,
+        "asserted": 17,
+        "invoked": 0,
+        "imported": 0,
+        "textual-reference": 0,
+        "none": 0,
+        "testFiles": 2,
+        "executableTestFiles": 2
+      },
+      "tested": [
+        "LANDMARK_INDEX",
+        "SKELETON_EDGES",
+        "angle2D",
+        "angleAtJoint",
+        "buildSimpleSnapshot",
+        "comparePose",
+        "comparisonToFrame",
+        "computeUserAnchor",
+        "extractAngles",
+        "extractJoints",
+        "extractSimpleAngles",
+        "extractSimpleJoints",
+        "projectToImage",
+        "resolveJointCue",
+        "scoreSession",
+        "simpleVisibilityAverage",
+        "visibilityAverage"
+      ],
+      "untested": [],
+      "untestedJustified": []
     }
   }
 }
